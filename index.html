@@ -559,7 +559,7 @@
 
         function hideWhenReactIsReady() {
           if (document.documentElement.dataset.appReady !== 'true') return;
-          fallback.hidden = true;
+          fallback.remove();
           observer.disconnect();
         }
 
