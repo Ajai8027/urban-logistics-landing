@@ -1,3 +1,4 @@
+import React from 'react';
 import styles from './ShipmentBrief.module.css';
 
 export default function ShipmentBrief({ content }) {

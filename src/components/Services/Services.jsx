@@ -1,3 +1,4 @@
+import React from 'react';
 import styles from './Services.module.css';
 
 export default function Services({ eyebrow, heading, intro, services }) {

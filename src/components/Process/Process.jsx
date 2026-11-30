@@ -1,3 +1,4 @@
+import React from 'react';
 import styles from './Process.module.css';
 
 export default function Process({ heading, steps }) {
