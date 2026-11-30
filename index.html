@@ -681,14 +681,36 @@
         if (!fallback) return;
 
         var isFile = location.protocol === 'file:';
-        var assetBase = isFile ? 'public/' : '';
+        var isVsCodeProtocol = location.protocol.indexOf('vscode') === 0;
+        var isVsCodePreview = new URLSearchParams(location.search).has('vscode-livepreview');
+        var usePublicBase = isFile || isVsCodeProtocol || isVsCodePreview;
+        var assetBase = usePublicBase ? 'public/' : '';
 
         fallback.querySelectorAll('img[data-src]').forEach(function (image) {
-          image.src = assetBase + image.dataset.src;
+          var source = image.dataset.src;
+
+          image.addEventListener('error', function () {
+            if (image.dataset.fallbackApplied === 'true') return;
+            image.dataset.fallbackApplied = 'true';
+            image.src = 'public/' + source;
+          });
+
+          image.src = assetBase + source;
         });
 
         var download = fallback.querySelector('a[data-href]');
-        if (download) download.href = assetBase + download.dataset.href;
+        if (download) {
+          var downloadPath = download.dataset.href;
+          download.href = usePublicBase ? 'public/' + downloadPath : downloadPath;
+
+          if (!usePublicBase && typeof fetch === 'function') {
+            fetch(downloadPath, { method: 'HEAD' }).then(function (response) {
+              if (!response.ok) download.href = 'public/' + downloadPath;
+            }).catch(function () {
+              download.href = 'public/' + downloadPath;
+            });
+          }
+        }
 
         var toggle = fallback.querySelector('.sp-toggle');
         var menu = document.getElementById('sp-menu');
@@ -735,7 +757,10 @@
     </script>
 
     <script type="module">
-      if (location.protocol !== 'file:') {
+      var isVsCodePreview = new URLSearchParams(location.search).has('vscode-livepreview');
+      var isVsCodeProtocol = location.protocol.indexOf('vscode') === 0;
+
+      if (location.protocol !== 'file:' && !isVsCodePreview && !isVsCodeProtocol) {
         import('/src/main.jsx').catch(function (error) {
           console.error('React app could not load; the offline page remains visible.', error);
         });

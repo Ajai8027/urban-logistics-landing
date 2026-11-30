@@ -79,7 +79,7 @@ npm run preview   # production preview at http://127.0.0.1:4173
 - `:focus-visible` outlines on all controls and reduced-motion support.
 - Informative hero image uses the supplied alt text; decorative service icons use `alt=""` and `aria-hidden="true"`.
 
-## Offline file preview
+## Offline file and VS Code preview
 
 Open the root `index.html` directly, with no web server and no internet connection:
 
@@ -88,13 +88,20 @@ file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQ
 file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQWPmL0FX/index.html#sp-services
 ```
 
-Keep the `public/` folder beside `index.html`; it contains the supplied SVG assets and `shipment-checklist.txt`. The page resolves those local files automatically under `file://`. No remote fonts, scripts, analytics, or network requests are used.
+VS Code Live Preview is also supported. It serves the workspace root with a `?vscode-livepreview=true` flag:
+
+```text
+http://127.0.0.1:3000/index.html?vscode-livepreview=true
+http://127.0.0.1:3000/index.html?vscode-livepreview=true#sp-services
+```
+
+Keep the `public/` folder beside `index.html`; it contains the supplied SVG assets and `shipment-checklist.txt`. The page resolves those local files automatically under `file://` and under VS Code Live Preview. No remote fonts, scripts, analytics, or network requests are used. A one-time image error fallback also retries `public/assets/...` if a static host serves the workspace root without the Live Preview flag.
 
 The offline page is a full semantic implementation with the same copy, palette, typography, responsive rules, mobile menu behavior, and accessibility states as the React page. It supports both live-style anchors (`#main`, `#services`, `#process`, `#contact`) and offline aliases (`#sp-main`, `#sp-services`, `#sp-process`, `#sp-contact`).
 
-When the project is served by Vite or deployed, a conditional inline module dynamically imports `/src/main.jsx`; React mounts into `#root`, sets `data-app-ready="true"`, and the offline page is removed from the DOM so only the React page remains. Under `file://`, the module import is skipped entirely, so there is no console error. Vite dev/preview, the live deployment, and the offline file all produce zero console errors.
+When the project is served by Vite or deployed, a conditional inline module dynamically imports `/src/main.jsx`; React mounts into `#root`, sets `data-app-ready="true"`, and the offline page is removed from the DOM so only the React page remains. Under `file://` and VS Code Live Preview, the module import is skipped entirely, so there is no console error. Vite dev/preview, the live deployment, the offline file, and VS Code Live Preview all produce zero console errors.
 
-Offline results are in `deliverables/offline-qa-report.json`; offline screenshots are in `deliverables/screenshots/offline-*.png`.
+Offline results are in `deliverables/offline-qa-report.json`; VS Code Live Preview results are in `deliverables/vscode-preview-qa-report.json`; matching screenshots are in `deliverables/screenshots/offline-*.png` and `deliverables/screenshots/vscode-livepreview-*.png`.
 
 ## Verification summary (2026-11-30, India Standard Time)
 
@@ -103,15 +110,16 @@ Offline results are in `deliverables/offline-qa-report.json`; offline screenshot
 | `npm ci`, `npm run build`, `npm run preview` | Passed; 42 modules built; no runtime console errors |
 | Live viewports 320 / 375 / 414 / 720 / 768 / 900 / 1024 / 1440 / 1600px | No horizontal overflow; no broken images; controls >= 44px |
 | Offline `file://` viewports 320 / 375 / 414 / 720 / 768 / 900 / 1024 / 1440 / 1600px | No horizontal overflow; no broken images; controls >= 44px; zero console errors |
+| VS Code Live Preview at 320 / 375 / 768 / 1440px | All images load from `public/assets/`; no broken images; no overflow; zero console errors; menu and deep link work |
 | 200% zoom (emulated 720px CSS viewport) | Passed on live and offline |
 | `#services`, `#process`, `#contact`, skip link | All reach their targets on live and offline; offline aliases also work |
-| Direct `#sp-services` file URL | Scrolls to Services at every tested width |
-| Mobile menu keyboard/touch behavior | Passed on live and offline |
-| Checklist download | Live HTTP 200, 665 bytes; offline local file exists and matches supplied text |
+| Direct `#sp-services` file and Live Preview URLs | Scrolls to Services at every tested width |
+| Mobile menu keyboard/touch behavior | Passed on live, offline, and VS Code Live Preview |
+| Checklist download | Live HTTP 200, 665 bytes; offline and VS Code local files resolve from `public/` and match supplied text |
 | Browsers | Edge 158 only; Chrome and Firefox were not installed (see limitations) |
 | Mobile Lighthouse scores | 97, 100, 99 — **median 99** |
 
-Lighthouse settings: final live URL, Mobile form factor, Navigation, Performance category only, default simulated throttling, fresh browser profile per run. Reports are in `deliverables/lighthouse/mobile-{1,2,3}.report.html` with matching JSON. Automated live viewport/interaction results are in `deliverables/qa-report.json`; offline results are in `deliverables/offline-qa-report.json`. Full results for all 14 supplied cases are in `TEST_RESULTS.csv`.
+Lighthouse settings: final live URL, Mobile form factor, Navigation, Performance category only, default simulated throttling, fresh browser profile per run. Reports are in `deliverables/lighthouse/mobile-{1,2,3}.report.html` with matching JSON. Automated live viewport/interaction results are in `deliverables/qa-report.json`; offline results are in `deliverables/offline-qa-report.json`; VS Code Live Preview results are in `deliverables/vscode-preview-qa-report.json`. Full results for all 14 supplied cases are in `TEST_RESULTS.csv`.
 
 ## Credits
 
@@ -121,7 +129,7 @@ Brand treatment, palette, SVG artwork, copy, checklist, design diagrams, and sta
 
 - Chrome and Firefox were not installed locally; browser checks and Lighthouse runs used Microsoft Edge 158 (Chromium-based). No actual-device testing was performed.
 - 200% zoom was emulated by resizing the CSS viewport rather than invoking the browser zoom control.
-- The offline page is self-contained for code and styling but uses the supplied local assets in `public/`; keep that folder beside `index.html` when copying the offline version.
+- The offline page is self-contained for code and styling but uses the supplied local assets in `public/`; keep that folder beside `index.html` when copying the offline version or using VS Code Live Preview.
 - The Google Drive folder was prepared locally under `deliverables/` but was not uploaded or shared; authorized Drive credentials were not available.
 - The page intentionally has no backend, forms, quote calculator, tracking, testimonials, or extra business information.
 - Vercel SSO deployment protection was disabled so preview and deployment URLs are publicly viewable.

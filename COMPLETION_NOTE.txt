@@ -7,23 +7,25 @@ Completed work
 - Preserved all copy from PAGE_CONTENT.json and used only the supplied SVG brand assets and shipment checklist.
 - Added semantic landmarks, a visible skip link, accessible mobile menu state, focus indicators and reduced-motion support.
 - Rewrote root index.html as a full offline-first page that opens directly from file:// with no internet or web server.
+- Fixed VS Code Live Preview broken images by detecting the vscode-livepreview flag and resolving assets/checklist from public/.
 - Offline page matches the live design tokens, copy, responsive behavior, mobile menu, anchor navigation and local checklist download.
-- Conditional inline module imports React only on http(s), so Vite/dev/live still run React while file:// runs the offline page with zero console errors.
+- Conditional inline module imports React only on ordinary http(s), so Vite/dev/live still run React while file:// and VS Code Live Preview run the offline page with zero console errors.
 - Verified production output locally and on the final live Vercel URL across 320, 375, 414, 720, 768, 900, 1024, 1440 and 1600px.
 - Verified the same nine widths from file://, including direct index.html#sp-services.
-- Confirmed #services, #process, #contact, offline #sp-* aliases, skip link, mobile menu and checklist download on both paths.
+- Verified VS Code Live Preview at 320/375/768/1440px using the exact http://127.0.0.1:3000/index.html?vscode-livepreview=true URL; all images load from public/assets/ with zero broken images.
+- Confirmed #services, #process, #contact, offline #sp-* aliases, skip link, mobile menu and checklist download on live, file:// and VS Code Live Preview paths.
 - Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 97, 100, 99; median 99.
 - Disabled Vercel SSO deployment protection so preview and deployment URLs are publicly viewable.
 
 Repository and deployment
 - GitHub: https://github.com/Ajai8027/urban-logistics-landing
 - Live: https://urban-logistics-landing.vercel.app
-- Nine meaningful commits: foundation, components, runtime/control fixes, static preview, DOM cleanup, documentation, offline parity and evidence updates.
+- Ten meaningful commits: foundation, components, runtime/control fixes, static preview, DOM cleanup, documentation, offline parity, evidence updates and VS Code Live Preview compatibility.
 
 Prepared Google Drive handoff folder
 - Location: deliverables/
-- Contents: README.md, TEST_RESULTS.csv, PROJECT_LINKS.txt, COMPLETION_NOTE.txt, qa-report.json, offline-qa-report.json, screenshots/, lighthouse/.
-- Screenshots include live captures and offline-*.png captures from every supported width.
+- Contents: README.md, TEST_RESULTS.csv, PROJECT_LINKS.txt, COMPLETION_NOTE.txt, qa-report.json, offline-qa-report.json, vscode-preview-qa-report.json, screenshots/, lighthouse/.
+- Screenshots include live captures, offline-*.png captures from every supported width, and vscode-livepreview-*.png captures.
 - Upload this folder to Google Drive and share Viewer access with the authorized reviewer. It was not uploaded here because no authorized Drive credentials were available.
 
 Honest limitations

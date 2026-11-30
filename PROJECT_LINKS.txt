@@ -13,4 +13,8 @@ Offline page (open directly; keep public/ beside index.html):
 file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQWPmL0FX/index.html
 file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQWPmL0FX/index.html#sp-services
 
+VS Code Live Preview (extension must serve the project root):
+http://127.0.0.1:3000/index.html?vscode-livepreview=true
+http://127.0.0.1:3000/index.html?vscode-livepreview=true#sp-services
+
 Generated: 2026-11-30 (India Standard Time)
