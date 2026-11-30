@@ -11,17 +11,19 @@
 
     <style>
       :root {
-        --sp-forest: #0f5d55;
-        --sp-ink: #163c37;
-        --sp-muted: #48655f;
-        --sp-canvas: #f8f6ef;
-        --sp-mint: #ddeee5;
-        --sp-white: #ffffff;
-        --sp-gold: #f4b84a;
-        --sp-line: #d1ddd4;
-        --sp-max: 70rem;
-        --sp-gutter: clamp(1.25rem, 4vw, 2.5rem);
-        --sp-space: clamp(4rem, 7vw, 5.5rem);
+        --color-forest: #0f5d55;
+        --color-ink: #163c37;
+        --color-muted: #48655f;
+        --color-canvas: #f8f6ef;
+        --color-mint: #ddeee5;
+        --color-white: #ffffff;
+        --color-gold: #f4b84a;
+        --color-line: #d1ddd4;
+        --content-max: 70rem;
+        --gutter: clamp(1.25rem, 4vw, 2.5rem);
+        --section-space: clamp(4rem, 7vw, 5.5rem);
+        --radius-card: 1rem;
+        --radius-control: 0.5rem;
       }
 
       *,
@@ -31,50 +33,77 @@
       }
 
       html {
+        min-height: 100%;
+        margin: 0;
         scroll-behavior: smooth;
       }
 
-      .sp-page {
+      body {
+        min-height: 100%;
         margin: 0;
         font-family: Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
         font-size: 1rem;
         line-height: 1.55;
-        color: var(--sp-ink);
-        background: var(--sp-canvas);
+        color: var(--color-ink);
+        background: var(--color-canvas);
+        -webkit-font-smoothing: antialiased;
       }
 
-      .sp-page img {
+      svg,
+      img {
         display: block;
         max-width: 100%;
       }
 
-      .sp-page a {
-        color: var(--sp-forest);
+      a {
+        color: var(--color-forest);
       }
 
-      .sp-page :focus-visible {
+      :focus-visible {
         outline: 3px solid currentColor;
         outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      section[id],
+      .sp-anchor {
+        scroll-margin-top: 1.5rem;
+      }
+
+      ::selection {
+        color: var(--color-ink);
+        background: var(--color-mint);
       }
 
       [hidden] {
         display: none !important;
       }
 
+      .sp-page a:hover {
+        text-decoration: underline;
+      }
+
       .sp-wrap {
-        width: min(100% - (var(--sp-gutter) * 2), var(--sp-max));
+        width: min(100% - (var(--gutter) * 2), var(--content-max));
         margin-inline: auto;
+      }
+
+      .sp-anchor {
+        display: block;
+        width: 1px;
+        height: 0;
+        overflow: hidden;
       }
 
       .sp-skip {
         position: absolute;
         top: -6rem;
-        left: var(--sp-gutter);
+        left: var(--gutter);
         z-index: 10;
         padding: 0.75rem 1rem;
-        color: var(--sp-white);
-        background: var(--sp-ink);
-        border-radius: 0.5rem;
+        color: var(--color-white);
+        background: var(--color-ink);
+        border-radius: var(--radius-control);
         font-weight: 700;
         text-decoration: none;
       }
@@ -84,8 +113,8 @@
       }
 
       .sp-header {
-        background: var(--sp-canvas);
-        border-bottom: 1px solid var(--sp-line);
+        background: var(--color-canvas);
+        border-bottom: 1px solid var(--color-line);
       }
 
       .sp-header-inner {
@@ -97,9 +126,45 @@
         flex-wrap: wrap;
       }
 
+      .sp-brand {
+        display: inline-flex;
+        flex: 0 0 auto;
+      }
+
       .sp-brand img {
         width: 11.25rem;
         height: auto;
+      }
+
+      .sp-toggle {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.85rem;
+        font: inherit;
+        font-weight: 700;
+        color: var(--color-ink);
+        background: var(--color-white);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-control);
+        cursor: pointer;
+      }
+
+      .sp-toggle-icon {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      .sp-nav {
+        order: 3;
+        display: none;
+        width: 100%;
+      }
+
+      .sp-nav-open {
+        display: block;
       }
 
       .sp-nav-list {
@@ -116,13 +181,13 @@
         align-items: center;
         min-height: 44px;
         padding: 0.5rem 0;
-        border-bottom: 1px solid var(--sp-line);
+        border-bottom: 1px solid var(--color-line);
         font-weight: 600;
         text-decoration: none;
       }
 
       .sp-hero {
-        padding-block: clamp(3rem, 6vw, 5.25rem) var(--sp-space);
+        padding-block: clamp(3rem, 6vw, 5.25rem) var(--section-space);
       }
 
       .sp-hero-grid {
@@ -131,13 +196,22 @@
         align-items: center;
       }
 
+      .sp-copy,
+      .sp-visual {
+        min-width: 0;
+      }
+
       .sp-eyebrow {
         margin: 0 0 1rem;
-        color: var(--sp-forest);
+        color: var(--color-forest);
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
+      }
+
+      .sp-section-eyebrow {
+        margin-bottom: 0.75rem;
       }
 
       .sp-hero h1 {
@@ -145,12 +219,13 @@
         font-size: clamp(2.375rem, 6vw, 3.5rem);
         line-height: 1.08;
         letter-spacing: -0.025em;
+        font-weight: 700;
       }
 
       .sp-hero-body {
         max-width: 34rem;
         margin: 0 0 2rem;
-        color: var(--sp-muted);
+        color: var(--color-muted);
         font-size: clamp(1rem, 2vw, 1.125rem);
       }
 
@@ -167,44 +242,58 @@
         justify-content: center;
         padding: 0.7rem 1.35rem;
         border: 1px solid transparent;
-        border-radius: 0.5rem;
+        border-radius: var(--radius-control);
         font-weight: 700;
         text-align: center;
         text-decoration: none;
       }
 
       .sp-button-primary {
-        color: var(--sp-white);
-        background: var(--sp-forest);
+        color: var(--color-white);
+        background: var(--color-forest);
+      }
+
+      .sp-button-primary:hover {
+        background: #0a4943;
       }
 
       .sp-button-secondary {
-        color: var(--sp-forest);
-        background: var(--sp-white);
-        border-color: var(--sp-line);
+        color: var(--color-forest);
+        background: var(--color-white);
+        border-color: var(--color-line);
       }
 
-      .sp-hero img {
+      .sp-button-secondary:hover {
+        background: var(--color-mint);
+      }
+
+      .sp-visual img {
         width: 100%;
         height: auto;
-        border-radius: 1rem;
+        border-radius: var(--radius-card);
       }
 
       .sp-section {
-        padding-block: var(--sp-space);
+        padding-block: var(--section-space);
       }
 
-      .sp-section h2 {
+      .sp-section h2,
+      .sp-panel h2 {
         margin: 0 0 0.75rem;
         font-size: clamp(1.75rem, 4vw, 2.25rem);
         line-height: 1.15;
         letter-spacing: -0.015em;
       }
 
+      .sp-panel h2 {
+        margin-bottom: 1rem;
+      }
+
       .sp-intro {
         max-width: 44rem;
         margin: 0 0 2rem;
-        color: var(--sp-muted);
+        color: var(--color-muted);
+        font-size: 1rem;
       }
 
       .sp-grid {
@@ -218,9 +307,9 @@
         flex-direction: column;
         min-height: 13rem;
         padding: 1.5rem;
-        background: var(--sp-white);
-        border: 1px solid var(--sp-line);
-        border-radius: 1rem;
+        background: var(--color-white);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-card);
       }
 
       .sp-card img {
@@ -236,8 +325,9 @@
 
       .sp-card p {
         margin: 0;
-        color: var(--sp-muted);
+        color: var(--color-muted);
         font-size: 0.875rem;
+        line-height: 1.55;
       }
 
       .sp-steps {
@@ -262,56 +352,68 @@
         width: 2.375rem;
         height: 2.375rem;
         border-radius: 50%;
-        color: var(--sp-forest);
-        background: var(--sp-mint);
+        color: var(--color-forest);
+        background: var(--color-mint);
+        font-size: 1rem;
         font-weight: 700;
       }
 
       .sp-step h3 {
         margin: 0 0 0.5rem;
         font-size: 1.25rem;
+        line-height: 1.25;
       }
 
       .sp-step p {
         margin: 0;
-        color: var(--sp-muted);
+        color: var(--color-muted);
         font-size: 0.9375rem;
       }
 
       .sp-contact {
-        padding-block: 0 var(--sp-space);
+        padding-block: 0 var(--section-space);
       }
 
       .sp-panel {
         padding: clamp(1.5rem, 5vw, 2.5rem);
-        color: var(--sp-white);
-        background: var(--sp-forest);
+        color: var(--color-white);
+        background: var(--color-forest);
         border-radius: 1.25rem;
       }
 
-      .sp-panel h2 {
-        margin: 0 0 1rem;
-      }
-
-      .sp-panel p {
+      .sp-panel-copy {
         max-width: 46rem;
         margin: 0 0 2rem;
         color: #e2eee7;
+        font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+      }
+
+      .sp-action-row {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
       }
 
       .sp-download {
-        color: var(--sp-ink);
-        background: var(--sp-gold);
+        color: var(--color-ink);
+        background: var(--color-gold);
+      }
+
+      .sp-download:hover {
+        background: #e6a832;
       }
 
       .sp-note {
-        margin: 1rem 0 0 !important;
+        margin: 0;
+        color: #e2eee7;
         font-size: 0.875rem;
       }
 
       .sp-footer {
         padding-block: 2.5rem;
-        border-top: 1px solid var(--sp-line);
+        background: var(--color-canvas);
+        border-top: 1px solid var(--color-line);
       }
 
       .sp-footer-grid {
@@ -325,7 +427,7 @@
 
       .sp-tagline {
         margin: 0.75rem 0 0;
-        color: var(--sp-muted);
+        color: var(--color-muted);
         font-size: 0.9375rem;
       }
 
@@ -349,13 +451,17 @@
 
       .sp-copyright {
         margin: 0;
-        color: var(--sp-muted);
+        color: var(--color-muted);
         font-size: 0.75rem;
       }
 
       @media (min-width: 30rem) {
         .sp-actions {
           flex-direction: row;
+        }
+
+        .sp-button {
+          width: auto;
         }
       }
 
@@ -367,6 +473,16 @@
 
         .sp-brand img {
           width: 13.75rem;
+        }
+
+        .sp-toggle {
+          display: none;
+        }
+
+        .sp-nav {
+          order: 0;
+          display: block;
+          width: auto;
         }
 
         .sp-nav-list {
@@ -398,18 +514,10 @@
       }
 
       @media (min-width: 56rem) {
-        .sp-panel-inner {
-          display: flex;
+        .sp-action-row {
+          flex-direction: row;
           align-items: center;
           gap: 1.5rem;
-        }
-
-        .sp-panel p {
-          margin-bottom: 0;
-        }
-
-        .sp-note {
-          max-width: 16rem;
         }
       }
 
@@ -423,6 +531,14 @@
         html {
           scroll-behavior: auto;
         }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
@@ -431,45 +547,59 @@
     <div id="root"></div>
 
     <div id="static-preview" class="sp-page">
-      <a class="sp-skip" href="#sp-main">Skip to main content</a>
+      <a class="sp-skip" href="#main">Skip to main content</a>
 
       <header class="sp-header">
         <div class="sp-wrap sp-header-inner">
-          <a class="sp-brand" href="#sp-main" aria-label="Urban Logistics home">
-            <img data-src="assets/brand_logo.svg" alt="Urban Logistics" width="240" height="60" />
+          <a class="sp-brand" href="#main" aria-label="Urban Logistics Company India home">
+            <img data-src="assets/brand_logo.svg" alt="Urban Logistics Company India" width="240" height="60" />
           </a>
-          <nav aria-label="Primary">
+
+          <button
+            class="sp-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="sp-menu"
+          >
+            <span class="sp-toggle-label">Menu</span>
+            <span class="sp-toggle-icon" aria-hidden="true">☰</span>
+          </button>
+
+          <nav id="sp-menu" class="sp-nav" aria-label="Primary">
             <ul class="sp-nav-list">
-              <li><a href="#sp-services">Services</a></li>
-              <li><a href="#sp-process">How it works</a></li>
-              <li><a href="#sp-contact">Shipment brief</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#process">How it works</a></li>
+              <li><a href="#contact">Shipment brief</a></li>
             </ul>
           </nav>
         </div>
       </header>
 
-      <main id="sp-main">
-        <section class="sp-hero" aria-labelledby="sp-hero-heading">
+      <main id="main">
+        <span id="sp-main" class="sp-anchor" aria-hidden="true"></span>
+
+        <section class="sp-hero" aria-labelledby="hero-heading">
           <div class="sp-wrap sp-hero-grid">
-            <div>
+            <div class="sp-copy">
               <p class="sp-eyebrow">A CLEARER WAY TO MOVE</p>
-              <h1 id="sp-hero-heading">Clearer routes. Calmer operations.</h1>
+              <h1 id="hero-heading">Clearer routes. Calmer operations.</h1>
               <p class="sp-hero-body">Plan city deliveries, coordinate intercity freight and prepare stock for dispatch—all from one clear starting point.</p>
               <div class="sp-actions">
-                <a class="sp-button sp-button-primary" href="#sp-services">Explore services</a>
-                <a class="sp-button sp-button-secondary" href="#sp-contact">Prepare a shipment</a>
+                <a class="sp-button sp-button-primary" href="#services">Explore services</a>
+                <a class="sp-button sp-button-secondary" href="#contact">Prepare a shipment</a>
               </div>
             </div>
-            <div>
+            <div class="sp-visual">
               <img data-src="assets/hero_logistics.svg" alt="Illustration of a delivery truck beside a warehouse and city route" width="1200" height="960" />
             </div>
           </div>
         </section>
 
-        <section id="sp-services" class="sp-section" aria-labelledby="sp-services-heading">
-          <div class="sp-wrap">
-            <p class="sp-eyebrow">SERVICES</p>
-            <h2 id="sp-services-heading">Built around your next move.</h2>
+        <section id="services" aria-labelledby="services-heading">
+          <span id="sp-services" class="sp-anchor" aria-hidden="true"></span>
+          <div class="sp-wrap sp-section">
+            <p class="sp-eyebrow sp-section-eyebrow">SERVICES</p>
+            <h2 id="services-heading">Built around your next move.</h2>
             <p class="sp-intro">Choose a starting point for your shipment and keep the details organized.</p>
             <div class="sp-grid">
               <article class="sp-card">
@@ -491,9 +621,10 @@
           </div>
         </section>
 
-        <section id="sp-process" class="sp-section" aria-labelledby="sp-process-heading">
-          <div class="sp-wrap">
-            <h2 id="sp-process-heading">From the first detail to the next step.</h2>
+        <section id="process" aria-labelledby="process-heading">
+          <span id="sp-process" class="sp-anchor" aria-hidden="true"></span>
+          <div class="sp-wrap sp-section">
+            <h2 id="process-heading">From the first detail to the next step.</h2>
             <ol class="sp-steps">
               <li class="sp-step">
                 <span class="sp-step-number" aria-hidden="true">1</span>
@@ -511,12 +642,13 @@
           </div>
         </section>
 
-        <section id="sp-contact" class="sp-contact" aria-labelledby="sp-contact-heading">
-          <div class="sp-wrap">
+        <section id="contact" aria-labelledby="contact-heading">
+          <span id="sp-contact" class="sp-anchor" aria-hidden="true"></span>
+          <div class="sp-wrap sp-contact">
             <div class="sp-panel">
-              <h2 id="sp-contact-heading">Start with a clear shipment brief.</h2>
-              <p>Gather the details that help you plan your next movement. Download the checklist and prepare your requirements before reaching out to a logistics provider.</p>
-              <div class="sp-panel-inner">
+              <h2 id="contact-heading">Start with a clear shipment brief.</h2>
+              <p class="sp-panel-copy">Gather the details that help you plan your next movement. Download the checklist and prepare your requirements before reaching out to a logistics provider.</p>
+              <div class="sp-action-row">
                 <a class="sp-button sp-download" data-href="shipment-checklist.txt" download="shipment-checklist.txt">Download shipment checklist</a>
                 <p class="sp-note">A practical planning checklist. No details are collected on this page.</p>
               </div>
@@ -528,14 +660,14 @@
       <footer class="sp-footer">
         <div class="sp-wrap sp-footer-grid">
           <div>
-            <img data-src="assets/brand_logo.svg" alt="Urban Logistics" width="240" height="60" />
+            <img data-src="assets/brand_logo.svg" alt="Urban Logistics Company India" width="240" height="60" />
             <p class="sp-tagline">Clear details. Better planning.</p>
           </div>
           <nav aria-label="Footer">
             <ul class="sp-footer-list">
-              <li><a href="#sp-services">Services</a></li>
-              <li><a href="#sp-process">How it works</a></li>
-              <li><a href="#sp-contact">Shipment brief</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#process">How it works</a></li>
+              <li><a href="#contact">Shipment brief</a></li>
             </ul>
           </nav>
           <p class="sp-copyright">© 2026 Urban Logistics.</p>
@@ -548,7 +680,8 @@
         var fallback = document.getElementById('static-preview');
         if (!fallback) return;
 
-        var assetBase = location.protocol === 'file:' ? 'public/' : '';
+        var isFile = location.protocol === 'file:';
+        var assetBase = isFile ? 'public/' : '';
 
         fallback.querySelectorAll('img[data-src]').forEach(function (image) {
           image.src = assetBase + image.dataset.src;
@@ -557,17 +690,56 @@
         var download = fallback.querySelector('a[data-href]');
         if (download) download.href = assetBase + download.dataset.href;
 
-        function hideWhenReactIsReady() {
+        var toggle = fallback.querySelector('.sp-toggle');
+        var menu = document.getElementById('sp-menu');
+        var label = fallback.querySelector('.sp-toggle-label');
+        var icon = fallback.querySelector('.sp-toggle-icon');
+
+        function setMenu(open) {
+          toggle.setAttribute('aria-expanded', String(open));
+          menu.classList.toggle('sp-nav-open', open);
+          label.textContent = open ? 'Close' : 'Menu';
+          icon.textContent = open ? '×' : '☰';
+        }
+
+        toggle.addEventListener('click', function () {
+          setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            toggle.focus();
+          }
+        });
+
+        fallback.querySelectorAll('.sp-nav a, .sp-footer-list a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
+          });
+        });
+
+        function removeFallbackWhenReactIsReady() {
           if (document.documentElement.dataset.appReady !== 'true') return;
           fallback.remove();
           observer.disconnect();
         }
 
-        var observer = new MutationObserver(hideWhenReactIsReady);
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-app-ready'] });
-        hideWhenReactIsReady();
+        var observer = new MutationObserver(removeFallbackWhenReactIsReady);
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-app-ready'],
+        });
+        removeFallbackWhenReactIsReady();
       })();
     </script>
-    <script type="module" src="/src/main.jsx"></script>
+
+    <script type="module">
+      if (location.protocol !== 'file:') {
+        import('/src/main.jsx').catch(function (error) {
+          console.error('React app could not load; the offline page remains visible.', error);
+        });
+      }
+    </script>
   </body>
 </html>
