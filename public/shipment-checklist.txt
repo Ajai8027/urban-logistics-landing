@@ -1,0 +1,10 @@
+URBAN LOGISTICS | SHIPMENT PLANNING CHECKLIST
+1. Pickup city, area and access restrictions.
+2. Destination city, area and receiving hours.
+3. Goods description; quantity of packages; any handling restrictions.
+4. Approximate dimensions and weight per package.
+5. Packing and warehouse requirements.
+6. Preferred dispatch date and delivery window.
+7. Loading/unloading equipment or assistance needed.
+8. Questions to confirm with your chosen logistics provider: service availability, quote, handling terms and shipment documentation.
+Keep sensitive addresses/contact details in your own working records. This download does not transmit a request or book a shipment.

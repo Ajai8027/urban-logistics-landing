@@ -1,0 +1,95 @@
+{
+  "brand": "Urban Logistics Company India",
+  "shortName": "Urban Logistics",
+  "eyebrow": "A CLEARER WAY TO MOVE",
+  "hero": {
+    "heading": "Clearer routes. Calmer operations.",
+    "body": "Plan city deliveries, coordinate intercity freight and prepare stock for dispatch—all from one clear starting point.",
+    "primary": {
+      "label": "Explore services",
+      "href": "#services"
+    },
+    "secondary": {
+      "label": "Prepare a shipment",
+      "href": "#contact"
+    },
+    "image": "/assets/hero_logistics.svg",
+    "imageAlt": "Illustration of a delivery truck beside a warehouse and city route"
+  },
+  "navigation": [
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "How it works",
+      "href": "#process"
+    },
+    {
+      "label": "Shipment brief",
+      "href": "#contact"
+    }
+  ],
+  "servicesHeading": "Built around your next move.",
+  "servicesIntro": "Choose a starting point for your shipment and keep the details organized.",
+  "services": [
+    {
+      "id": "city",
+      "title": "City distribution",
+      "description": "Organize local pickup and delivery requirements with clear handling instructions.",
+      "icon": "/assets/city.svg"
+    },
+    {
+      "id": "freight",
+      "title": "Intercity freight",
+      "description": "Prepare shipment details for road movement between cities and scheduled dispatches.",
+      "icon": "/assets/freight.svg"
+    },
+    {
+      "id": "warehouse",
+      "title": "Warehouse support",
+      "description": "Define storage, packing and dispatch needs before your goods begin their journey.",
+      "icon": "/assets/warehouse.svg"
+    }
+  ],
+  "processHeading": "From the first detail to the next step.",
+  "process": [
+    {
+      "title": "Describe the load",
+      "description": "List your goods, quantities and handling needs."
+    },
+    {
+      "title": "Map the movement",
+      "description": "Note pickup, destination and preferred dispatch dates."
+    },
+    {
+      "title": "Prepare your brief",
+      "description": "Use the checklist to keep essential shipment details together."
+    }
+  ],
+  "contact": {
+    "heading": "Start with a clear shipment brief.",
+    "body": "Gather the details that help you plan your next movement. Download the checklist and prepare your requirements before reaching out to a logistics provider.",
+    "cta": "Download shipment checklist",
+    "href": "/shipment-checklist.txt",
+    "note": "A practical planning checklist. No details are collected on this page."
+  },
+  "footer": {
+    "tagline": "Clear details. Better planning.",
+    "copyright": "© 2026 Urban Logistics.",
+    "links": [
+      {
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "label": "How it works",
+        "href": "#process"
+      },
+      {
+        "label": "Shipment brief",
+        "href": "#contact"
+      }
+    ]
+  }
+}
