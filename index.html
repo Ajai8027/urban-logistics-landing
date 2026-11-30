@@ -5,12 +5,569 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Plan your next movement with clear logistics service information and a shipment checklist." />
     <meta name="theme-color" content="#0F5D55" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <link rel="preload" as="image" href="/assets/hero_logistics.svg" type="image/svg+xml" />
     <title>Urban Logistics | Clearer routes. Calmer operations.</title>
+
+    <style>
+      :root {
+        --sp-forest: #0f5d55;
+        --sp-ink: #163c37;
+        --sp-muted: #48655f;
+        --sp-canvas: #f8f6ef;
+        --sp-mint: #ddeee5;
+        --sp-white: #ffffff;
+        --sp-gold: #f4b84a;
+        --sp-line: #d1ddd4;
+        --sp-max: 70rem;
+        --sp-gutter: clamp(1.25rem, 4vw, 2.5rem);
+        --sp-space: clamp(4rem, 7vw, 5.5rem);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .sp-page {
+        margin: 0;
+        font-family: Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1rem;
+        line-height: 1.55;
+        color: var(--sp-ink);
+        background: var(--sp-canvas);
+      }
+
+      .sp-page img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .sp-page a {
+        color: var(--sp-forest);
+      }
+
+      .sp-page :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .sp-wrap {
+        width: min(100% - (var(--sp-gutter) * 2), var(--sp-max));
+        margin-inline: auto;
+      }
+
+      .sp-skip {
+        position: absolute;
+        top: -6rem;
+        left: var(--sp-gutter);
+        z-index: 10;
+        padding: 0.75rem 1rem;
+        color: var(--sp-white);
+        background: var(--sp-ink);
+        border-radius: 0.5rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .sp-skip:focus {
+        top: 1rem;
+      }
+
+      .sp-header {
+        background: var(--sp-canvas);
+        border-bottom: 1px solid var(--sp-line);
+      }
+
+      .sp-header-inner {
+        min-height: 5.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sp-brand img {
+        width: 11.25rem;
+        height: auto;
+      }
+
+      .sp-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        margin: 0;
+        padding: 0 0 0.75rem;
+        list-style: none;
+      }
+
+      .sp-nav-list a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--sp-line);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .sp-hero {
+        padding-block: clamp(3rem, 6vw, 5.25rem) var(--sp-space);
+      }
+
+      .sp-hero-grid {
+        display: grid;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+      }
+
+      .sp-eyebrow {
+        margin: 0 0 1rem;
+        color: var(--sp-forest);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .sp-hero h1 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(2.375rem, 6vw, 3.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+
+      .sp-hero-body {
+        max-width: 34rem;
+        margin: 0 0 2rem;
+        color: var(--sp-muted);
+        font-size: clamp(1rem, 2vw, 1.125rem);
+      }
+
+      .sp-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .sp-button {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.35rem;
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .sp-button-primary {
+        color: var(--sp-white);
+        background: var(--sp-forest);
+      }
+
+      .sp-button-secondary {
+        color: var(--sp-forest);
+        background: var(--sp-white);
+        border-color: var(--sp-line);
+      }
+
+      .sp-hero img {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+      }
+
+      .sp-section {
+        padding-block: var(--sp-space);
+      }
+
+      .sp-section h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+      }
+
+      .sp-intro {
+        max-width: 44rem;
+        margin: 0 0 2rem;
+        color: var(--sp-muted);
+      }
+
+      .sp-grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+      }
+
+      .sp-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 13rem;
+        padding: 1.5rem;
+        background: var(--sp-white);
+        border: 1px solid var(--sp-line);
+        border-radius: 1rem;
+      }
+
+      .sp-card img {
+        width: 2.625rem;
+        height: 2.625rem;
+      }
+
+      .sp-card h3 {
+        margin: 1.35rem 0 0.75rem;
+        font-size: 1.375rem;
+        line-height: 1.2;
+      }
+
+      .sp-card p {
+        margin: 0;
+        color: var(--sp-muted);
+        font-size: 0.875rem;
+      }
+
+      .sp-steps {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: 1fr;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .sp-step {
+        display: grid;
+        grid-template-columns: 2.375rem minmax(0, 1fr);
+        gap: 0.875rem;
+        align-items: start;
+      }
+
+      .sp-step-number {
+        display: grid;
+        place-items: center;
+        width: 2.375rem;
+        height: 2.375rem;
+        border-radius: 50%;
+        color: var(--sp-forest);
+        background: var(--sp-mint);
+        font-weight: 700;
+      }
+
+      .sp-step h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+      }
+
+      .sp-step p {
+        margin: 0;
+        color: var(--sp-muted);
+        font-size: 0.9375rem;
+      }
+
+      .sp-contact {
+        padding-block: 0 var(--sp-space);
+      }
+
+      .sp-panel {
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+        color: var(--sp-white);
+        background: var(--sp-forest);
+        border-radius: 1.25rem;
+      }
+
+      .sp-panel h2 {
+        margin: 0 0 1rem;
+      }
+
+      .sp-panel p {
+        max-width: 46rem;
+        margin: 0 0 2rem;
+        color: #e2eee7;
+      }
+
+      .sp-download {
+        color: var(--sp-ink);
+        background: var(--sp-gold);
+      }
+
+      .sp-note {
+        margin: 1rem 0 0 !important;
+        font-size: 0.875rem;
+      }
+
+      .sp-footer {
+        padding-block: 2.5rem;
+        border-top: 1px solid var(--sp-line);
+      }
+
+      .sp-footer-grid {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .sp-footer .sp-brand img {
+        width: 11.25rem;
+      }
+
+      .sp-tagline {
+        margin: 0.75rem 0 0;
+        color: var(--sp-muted);
+        font-size: 0.9375rem;
+      }
+
+      .sp-footer-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .sp-footer-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .sp-copyright {
+        margin: 0;
+        color: var(--sp-muted);
+        font-size: 0.75rem;
+      }
+
+      @media (min-width: 30rem) {
+        .sp-actions {
+          flex-direction: row;
+        }
+      }
+
+      @media (min-width: 48rem) {
+        .sp-header-inner {
+          min-height: 5.75rem;
+          flex-wrap: nowrap;
+        }
+
+        .sp-brand img {
+          width: 13.75rem;
+        }
+
+        .sp-nav-list {
+          flex-direction: row;
+          align-items: center;
+          gap: 2rem;
+          padding: 0;
+        }
+
+        .sp-nav-list a {
+          padding: 0.5rem 0;
+          border-bottom: 0;
+          font-size: 0.9375rem;
+          font-weight: 400;
+        }
+
+        .sp-steps {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .sp-footer-grid {
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+        }
+
+        .sp-copyright {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (min-width: 56rem) {
+        .sp-panel-inner {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+        }
+
+        .sp-panel p {
+          margin-bottom: 0;
+        }
+
+        .sp-note {
+          max-width: 16rem;
+        }
+      }
+
+      @media (min-width: 60rem) {
+        .sp-hero-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
   </head>
+
   <body>
     <div id="root"></div>
+
+    <div id="static-preview" class="sp-page">
+      <a class="sp-skip" href="#sp-main">Skip to main content</a>
+
+      <header class="sp-header">
+        <div class="sp-wrap sp-header-inner">
+          <a class="sp-brand" href="#sp-main" aria-label="Urban Logistics home">
+            <img data-src="assets/brand_logo.svg" alt="Urban Logistics" width="240" height="60" />
+          </a>
+          <nav aria-label="Primary">
+            <ul class="sp-nav-list">
+              <li><a href="#sp-services">Services</a></li>
+              <li><a href="#sp-process">How it works</a></li>
+              <li><a href="#sp-contact">Shipment brief</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main id="sp-main">
+        <section class="sp-hero" aria-labelledby="sp-hero-heading">
+          <div class="sp-wrap sp-hero-grid">
+            <div>
+              <p class="sp-eyebrow">A CLEARER WAY TO MOVE</p>
+              <h1 id="sp-hero-heading">Clearer routes. Calmer operations.</h1>
+              <p class="sp-hero-body">Plan city deliveries, coordinate intercity freight and prepare stock for dispatch—all from one clear starting point.</p>
+              <div class="sp-actions">
+                <a class="sp-button sp-button-primary" href="#sp-services">Explore services</a>
+                <a class="sp-button sp-button-secondary" href="#sp-contact">Prepare a shipment</a>
+              </div>
+            </div>
+            <div>
+              <img data-src="assets/hero_logistics.svg" alt="Illustration of a delivery truck beside a warehouse and city route" width="1200" height="960" />
+            </div>
+          </div>
+        </section>
+
+        <section id="sp-services" class="sp-section" aria-labelledby="sp-services-heading">
+          <div class="sp-wrap">
+            <p class="sp-eyebrow">SERVICES</p>
+            <h2 id="sp-services-heading">Built around your next move.</h2>
+            <p class="sp-intro">Choose a starting point for your shipment and keep the details organized.</p>
+            <div class="sp-grid">
+              <article class="sp-card">
+                <img data-src="assets/city.svg" alt="" width="64" height="64" aria-hidden="true" />
+                <h3>City distribution</h3>
+                <p>Organize local pickup and delivery requirements with clear handling instructions.</p>
+              </article>
+              <article class="sp-card">
+                <img data-src="assets/freight.svg" alt="" width="64" height="64" aria-hidden="true" />
+                <h3>Intercity freight</h3>
+                <p>Prepare shipment details for road movement between cities and scheduled dispatches.</p>
+              </article>
+              <article class="sp-card">
+                <img data-src="assets/warehouse.svg" alt="" width="64" height="64" aria-hidden="true" />
+                <h3>Warehouse support</h3>
+                <p>Define storage, packing and dispatch needs before your goods begin their journey.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="sp-process" class="sp-section" aria-labelledby="sp-process-heading">
+          <div class="sp-wrap">
+            <h2 id="sp-process-heading">From the first detail to the next step.</h2>
+            <ol class="sp-steps">
+              <li class="sp-step">
+                <span class="sp-step-number" aria-hidden="true">1</span>
+                <div><h3>Describe the load</h3><p>List your goods, quantities and handling needs.</p></div>
+              </li>
+              <li class="sp-step">
+                <span class="sp-step-number" aria-hidden="true">2</span>
+                <div><h3>Map the movement</h3><p>Note pickup, destination and preferred dispatch dates.</p></div>
+              </li>
+              <li class="sp-step">
+                <span class="sp-step-number" aria-hidden="true">3</span>
+                <div><h3>Prepare your brief</h3><p>Use the checklist to keep essential shipment details together.</p></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="sp-contact" class="sp-contact" aria-labelledby="sp-contact-heading">
+          <div class="sp-wrap">
+            <div class="sp-panel">
+              <h2 id="sp-contact-heading">Start with a clear shipment brief.</h2>
+              <p>Gather the details that help you plan your next movement. Download the checklist and prepare your requirements before reaching out to a logistics provider.</p>
+              <div class="sp-panel-inner">
+                <a class="sp-button sp-download" data-href="shipment-checklist.txt" download="shipment-checklist.txt">Download shipment checklist</a>
+                <p class="sp-note">A practical planning checklist. No details are collected on this page.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sp-footer">
+        <div class="sp-wrap sp-footer-grid">
+          <div>
+            <img data-src="assets/brand_logo.svg" alt="Urban Logistics" width="240" height="60" />
+            <p class="sp-tagline">Clear details. Better planning.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul class="sp-footer-list">
+              <li><a href="#sp-services">Services</a></li>
+              <li><a href="#sp-process">How it works</a></li>
+              <li><a href="#sp-contact">Shipment brief</a></li>
+            </ul>
+          </nav>
+          <p class="sp-copyright">© 2026 Urban Logistics.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var fallback = document.getElementById('static-preview');
+        if (!fallback) return;
+
+        var assetBase = location.protocol === 'file:' ? 'public/' : '';
+
+        fallback.querySelectorAll('img[data-src]').forEach(function (image) {
+          image.src = assetBase + image.dataset.src;
+        });
+
+        var download = fallback.querySelector('a[data-href]');
+        if (download) download.href = assetBase + download.dataset.href;
+
+        function hideWhenReactIsReady() {
+          if (document.documentElement.dataset.appReady !== 'true') return;
+          fallback.hidden = true;
+          observer.disconnect();
+        }
+
+        var observer = new MutationObserver(hideWhenReactIsReady);
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-app-ready'] });
+        hideWhenReactIsReady();
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
