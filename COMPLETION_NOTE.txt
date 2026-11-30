@@ -6,26 +6,32 @@ Completed work
 - Implemented Header, Hero, Services, Process, ShipmentBrief and Footer components with CSS Modules.
 - Preserved all copy from PAGE_CONTENT.json and used only the supplied SVG brand assets and shipment checklist.
 - Added semantic landmarks, a visible skip link, accessible mobile menu state, focus indicators and reduced-motion support.
+- Rewrote root index.html as a full offline-first page that opens directly from file:// with no internet or web server.
+- Offline page matches the live design tokens, copy, responsive behavior, mobile menu, anchor navigation and local checklist download.
+- Conditional inline module imports React only on http(s), so Vite/dev/live still run React while file:// runs the offline page with zero console errors.
 - Verified production output locally and on the final live Vercel URL across 320, 375, 414, 720, 768, 900, 1024, 1440 and 1600px.
-- Confirmed #services, #process, #contact, the skip link, the mobile menu and the checklist download on the live host.
-- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 100, 100, 99; median 100.
-- Rewrote the root index.html with a self-contained static preview fallback and removed Vercel SSO deployment protection so the reviewer preview is visible.
+- Verified the same nine widths from file://, including direct index.html#sp-services.
+- Confirmed #services, #process, #contact, offline #sp-* aliases, skip link, mobile menu and checklist download on both paths.
+- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 97, 100, 99; median 99.
+- Disabled Vercel SSO deployment protection so preview and deployment URLs are publicly viewable.
 
 Repository and deployment
 - GitHub: https://github.com/Ajai8027/urban-logistics-landing
 - Live: https://urban-logistics-landing.vercel.app
-- Four meaningful commits: foundation, components, runtime/control fixes, and final documentation/checks.
+- Nine meaningful commits: foundation, components, runtime/control fixes, static preview, DOM cleanup, documentation, offline parity and evidence updates.
 
 Prepared Google Drive handoff folder
 - Location: deliverables/
-- Contents: README.md, TEST_RESULTS.csv, PROJECT_LINKS.txt, COMPLETION_NOTE.txt, screenshots/, lighthouse/, qa-report.json.
+- Contents: README.md, TEST_RESULTS.csv, PROJECT_LINKS.txt, COMPLETION_NOTE.txt, qa-report.json, offline-qa-report.json, screenshots/, lighthouse/.
+- Screenshots include live captures and offline-*.png captures from every supported width.
 - Upload this folder to Google Drive and share Viewer access with the authorized reviewer. It was not uploaded here because no authorized Drive credentials were available.
 
 Honest limitations
 - Only Microsoft Edge 158.0.4370.45 was installed. Chrome and Firefox were not tested.
 - 200% zoom was emulated with a 720px CSS viewport, not by invoking the browser zoom control.
 - No actual-device testing was performed.
+- The offline page uses local files in public/; keep that folder beside index.html when copying the offline version.
 - Lighthouse results are point-in-time lab scores, not field data.
 - The pinned Vite 7.2.2 dev toolchain has a dev-server advisory; production dependencies audit clean and the static build is unaffected.
 
-All acceptance evidence in this folder is genuine and was produced from the local production build and the final live deployment.
+All acceptance evidence in this folder is genuine and was produced from the local production build, the final live deployment and the local file:// page.

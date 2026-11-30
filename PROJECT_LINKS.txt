@@ -9,4 +9,8 @@ https://urban-logistics-landing.vercel.app
 Vercel project dashboard:
 https://vercel.com/ajaikarthicks-projects/urban-logistics-landing
 
+Offline page (open directly; keep public/ beside index.html):
+file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQWPmL0FX/index.html
+file:///C:/Users/karth/OneDrive/Desktop/Vs%20Code/Work/deliverable_TCUgvPNmp65lQWPmL0FX/index.html#sp-services
+
 Generated: 2026-11-30 (India Standard Time)
