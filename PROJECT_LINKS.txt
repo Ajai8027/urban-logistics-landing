@@ -9,7 +9,4 @@ https://urban-logistics-landing.vercel.app
 Vercel project dashboard:
 https://vercel.com/ajaikarthicks-projects/urban-logistics-landing
 
-Production build deployment (immutable URL):
-https://urban-logistics-landing-lh8by5vlu-ajaikarthicks-projects.vercel.app
-
 Generated: 2026-11-30 (India Standard Time)

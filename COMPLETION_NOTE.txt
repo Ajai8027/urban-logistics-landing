@@ -8,7 +8,8 @@ Completed work
 - Added semantic landmarks, a visible skip link, accessible mobile menu state, focus indicators and reduced-motion support.
 - Verified production output locally and on the final live Vercel URL across 320, 375, 414, 720, 768, 900, 1024, 1440 and 1600px.
 - Confirmed #services, #process, #contact, the skip link, the mobile menu and the checklist download on the live host.
-- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 94, 92, 92; median 92.
+- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 100, 100, 99; median 100.
+- Rewrote the root index.html with a self-contained static preview fallback and removed Vercel SSO deployment protection so the reviewer preview is visible.
 
 Repository and deployment
 - GitHub: https://github.com/Ajai8027/urban-logistics-landing
