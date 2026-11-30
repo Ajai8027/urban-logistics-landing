@@ -14,13 +14,13 @@ Completed work
 - Verified the same nine widths from file://, including direct index.html#sp-services.
 - Verified VS Code Live Preview at 320/375/768/1440px using the exact http://127.0.0.1:3000/index.html?vscode-livepreview=true URL; all images load from public/assets/ with zero broken images.
 - Confirmed #services, #process, #contact, offline #sp-* aliases, skip link, mobile menu and checklist download on live, file:// and VS Code Live Preview paths.
-- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 97, 100, 99; median 99.
+- Ran three genuine mobile Lighthouse 13.6.0 Navigation/Performance reports on the live URL: 100, 96, 98; median 98.
 - Disabled Vercel SSO deployment protection so preview and deployment URLs are publicly viewable.
 
 Repository and deployment
 - GitHub: https://github.com/Ajai8027/urban-logistics-landing
 - Live: https://urban-logistics-landing.vercel.app
-- Ten meaningful commits: foundation, components, runtime/control fixes, static preview, DOM cleanup, documentation, offline parity, evidence updates and VS Code Live Preview compatibility.
+- Eleven meaningful commits: foundation, components, runtime/control fixes, static preview, DOM cleanup, documentation, offline parity, evidence updates, VS Code Live Preview compatibility and final evidence refresh.
 
 Prepared Google Drive handoff folder
 - Location: deliverables/

@@ -117,7 +117,7 @@ Offline results are in `deliverables/offline-qa-report.json`; VS Code Live Previ
 | Mobile menu keyboard/touch behavior | Passed on live, offline, and VS Code Live Preview |
 | Checklist download | Live HTTP 200, 665 bytes; offline and VS Code local files resolve from `public/` and match supplied text |
 | Browsers | Edge 158 only; Chrome and Firefox were not installed (see limitations) |
-| Mobile Lighthouse scores | 97, 100, 99 — **median 99** |
+| Mobile Lighthouse scores | 100, 96, 98 — **median 98** |
 
 Lighthouse settings: final live URL, Mobile form factor, Navigation, Performance category only, default simulated throttling, fresh browser profile per run. Reports are in `deliverables/lighthouse/mobile-{1,2,3}.report.html` with matching JSON. Automated live viewport/interaction results are in `deliverables/qa-report.json`; offline results are in `deliverables/offline-qa-report.json`; VS Code Live Preview results are in `deliverables/vscode-preview-qa-report.json`. Full results for all 14 supplied cases are in `TEST_RESULTS.csv`.
 
